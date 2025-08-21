@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Demo - Knowledge Graph 3D</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/live-demo.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-brand">
+                <h1>🧠 Knowledge Graph 3D</h1>
+            </div>
+            <div class="nav-links">
+                <a href="live-demo.html" class="nav-link active">Live Demo</a>
+                <a href="llm-providers.html" class="nav-link">LLM Providers</a>
+                <a href="architecture.html" class="nav-link">Architecture</a>
+                <a href="deploy.html" class="nav-link">Deploy</a>
+                <a href="/" class="nav-link">Main App</a>
+            </div>
+        </nav>
+
+        <div class="demo-container">
+            <!-- Demo Header -->
+            <div class="demo-header">
+                <h2>🚀 Interactive Live Demo</h2>
+                <p>Experience the power of knowledge graph generation with Llama 3.2:3b</p>
+                <div class="demo-status" id="demoStatus">
+                    <span class="status-indicator"></span>
+                    <span id="statusText">Loading...</span>
+                </div>
+            </div>
+
+            <!-- Demo Content -->
+            <div class="demo-content">
+                <!-- Chat Demo Section -->
+                <div class="demo-section">
+                    <div class="section-header">
+                        <h3>💬 Interactive Chat Demo</h3>
+                        <button class="btn btn-secondary" id="loadSampleBtn">Load Sample Data</button>
+                    </div>
+
+                    <div class="chat-demo-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="demo-message system">
+                                <div class="message-avatar">🤖</div>
+                                <div class="message-content">
+                                    <strong>Llama 3.2:3b</strong>
+                                    <p>Hello! I'm ready to help you build knowledge graphs. Try asking me about technology, science, or any topic you're interested in.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-container">
+                            <div class="input-group">
+                                <input type="text" id="chatInput" placeholder="Ask about AI, technology, or any topic..." class="chat-input">
+                                <button id="sendBtn" class="btn btn-primary">
+                                    <span id="sendBtnText">Send</span>
+                                    <div class="loading-spinner hidden" id="loadingSpinner"></div>
+                                </button>
+                            </div>
+                            <div class="demo-suggestions">
+                                <button class="suggestion-btn" data-text="What is machine learning?">What is machine learning?</button>
+                                <button class="suggestion-btn" data-text="Explain neural networks">Explain neural networks</button>
+                                <button class="suggestion-btn" data-text="How does Llama 3.2 work?">How does Llama 3.2 work?</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Visualization Demo -->
+                <div class="demo-section">
+                    <div class="section-header">
+                        <h3>🌐 3D Knowledge Graph</h3>
+                        <div class="graph-controls">
+                            <button class="btn btn-outline" id="resetGraphBtn">Reset View</button>
+                            <button class="btn btn-outline" id="clearGraphBtn">Clear Graph</button>
+                            <select id="layoutSelect" class="form-control">
+                                <option value="force">Force Directed</option>
+                                <option value="circular">Circular</option>
+                                <option value="random">Random</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="graph-demo-container">
+                        <div class="graph-canvas" id="graphCanvas"></div>
+                        <div class="graph-info" id="graphInfo">
+                            <div class="graph-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Entities:</span>
+                                    <span class="stat-value" id="entityCount">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Relationships:</span>
+                                    <span class="stat-value" id="relationshipCount">0</span>
+                                </div>
+                            </div>
+                            <div class="selected-node-info" id="selectedNodeInfo">
+                                <h4>Selected Entity</h4>
+                                <p>Click on a node to see details</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Entity Extraction Demo -->
+                <div class="demo-section">
+                    <div class="section-header">
+                        <h3>🎯 Entity Extraction</h3>
+                    </div>
+
+                    <div class="extraction-demo">
+                        <div class="extracted-entities" id="extractedEntities">
+                            <h4>Extracted Entities</h4>
+                            <div class="entity-list" id="entityList">
+                                <p class="placeholder">Entities will appear here as you chat...</p>
+                            </div>
+                        </div>
+
+                        <div class="extracted-relationships" id="extractedRelationships">
+                            <h4>Extracted Relationships</h4>
+                            <div class="relationship-list" id="relationshipList">
+                                <p class="placeholder">Relationships will appear here as you chat...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Performance -->
+                <div class="demo-section">
+                    <div class="section-header">
+                        <h3>📊 Model Performance</h3>
+                    </div>
+
+                    <div class="performance-metrics">
+                        <div class="metric-card">
+                            <div class="metric-label">Model Used</div>
+                            <div class="metric-value" id="modelUsed">llama3.2:3b</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Response Time</div>
+                            <div class="metric-value" id="responseTime">-</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Entities Extracted</div>
+                            <div class="metric-value" id="entitiesExtracted">0</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Accuracy Score</div>
+                            <div class="metric-value" id="accuracyScore">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include JavaScript -->
+    <script src="/static/live-demo.js"></script>
+</body>
+</html>

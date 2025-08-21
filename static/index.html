@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full-Stack Knowledge Graph - Enterprise Demo</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>🧠 Knowledge Graph</h1>
+                <span class="header-subtitle">Full-Stack Enterprise Demo</span>
+            </div>
+            <nav class="header-nav">
+                <button class="nav-btn active" data-section="overview">Overview</button>
+                <button class="nav-btn" data-section="chat">Live Demo</button>
+                <button class="nav-btn" data-section="providers">LLM Providers</button>
+                <button class="nav-btn" data-section="architecture">Architecture</button>
+                <button class="nav-btn" data-section="deployment">Deploy</button>
+            </nav>
+            <div class="header-controls">
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-indicator online"></span>
+                    <span>Connected</span>
+                </div>
+                <button id="themeToggle" class="btn btn--outline btn--sm">🌓</button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview-section" class="content-section active">
+                <div class="hero-section">
+                    <div class="container">
+                        <div class="hero-content">
+                            <h2>Enterprise Knowledge Graph Platform</h2>
+                            <p>Real-time knowledge extraction, 3D visualization, and multi-provider LLM integration for enterprise applications.</p>
+                            <div class="hero-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number" id="totalNodes">247</div>
+                                    <div class="stat-label">Knowledge Nodes</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number" id="totalRelations">156</div>
+                                    <div class="stat-label">Relationships</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number" id="activeSessions">12</div>
+                                    <div class="stat-label">Active Sessions</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number" id="apiCalls">2.4K</div>
+                                    <div class="stat-label">API Calls/Hour</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Grid -->
+                <div class="container">
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🤖</div>
+                            <h3>Multi-Provider LLM</h3>
+                            <p>Integrate OpenAI, Anthropic, Google, Groq, Ollama, and HuggingFace models with automatic failover.</p>
+                            <div class="feature-status">
+                                <span class="status--success">6 Providers Active</span>
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🗄️</div>
+                            <h3>Graph & Vector DBs</h3>
+                            <p>Neo4j for graph storage, ChromaDB for vector search, with Redis caching for optimal performance.</p>
+                            <div class="feature-status">
+                                <span class="status--success">All Systems Online</span>
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3>Real-time 3D Viz</h3>
+                            <p>Interactive 3D knowledge graphs with Three.js, real-time updates via WebSocket connections.</p>
+                            <div class="feature-status">
+                                <span class="status--success">WebSocket Active</span>
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📄</div>
+                            <h3>Document Processing</h3>
+                            <p>Automated entity extraction from PDF, DOCX, TXT, and MD files with progress tracking.</p>
+                            <div class="feature-status">
+                                <span class="status--info">Processing Queue: 3</span>
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h3>FastAPI Backend</h3>
+                            <p>High-performance async API with LangChain integration and automatic rate limiting.</p>
+                            <div class="feature-status">
+                                <span class="status--success">99.9% Uptime</span>
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🚀</div>
+                            <h3>Docker Deployment</h3>
+                            <p>One-click deployment with Docker Compose, including all services and dependencies.</p>
+                            <div class="feature-status">
+                                <span class="status--warning">Ready to Deploy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Start -->
+                    <div class="quick-start-section">
+                        <h3>Quick Start</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Terminal</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this)">Copy</button>
+                            </div>
+                            <pre><code>git clone https://github.com/your-org/knowledge-graph
+cd knowledge-graph
+cp .env.example .env
+./start_fullstack.sh</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Demo Section -->
+            <section id="chat-section" class="content-section">
+                <div class="demo-layout">
+                    <!-- Left Panel: Chat & Upload -->
+                    <div class="demo-panel demo-panel--left">
+                        <!-- LLM Provider Selector -->
+                        <div class="provider-selector">
+                            <label class="form-label">Active LLM Provider</label>
+                            <select id="providerSelect" class="form-control">
+                                <option value="openai">OpenAI GPT-4</option>
+                                <option value="anthropic">Anthropic Claude 3</option>
+                                <option value="google">Google Gemini Pro</option>
+                                <option value="groq">Groq Mixtral 8x7B</option>
+                                <option value="ollama">Ollama Local</option>
+                            </select>
+                            <div class="provider-status" id="providerStatus">
+                                <span class="status-dot online"></span>
+                                <span>OpenAI Connected • 23ms latency</span>
+                            </div>
+                        </div>
+
+                        <!-- Chat Interface -->
+                        <div class="chat-section">
+                            <div class="section-header">
+                                <h3>Live Entity Extraction</h3>
+                                <div class="section-actions">
+                                    <button id="clearChatBtn" class="btn btn--outline btn--sm">Clear</button>
+                                </div>
+                            </div>
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="chat-message chat-message--system">
+                                    <div class="message-content">
+                                        <strong>System:</strong> Connected to knowledge extraction pipeline. Try: "Python is used for machine learning and data science at Google."
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-container">
+                                <input type="text" id="chatInput" class="form-control" placeholder="Type a sentence to extract entities and relationships...">
+                                <button id="sendChatBtn" class="btn btn--primary">Extract</button>
+                            </div>
+                            <div class="typing-indicator hidden" id="typingIndicator">
+                                <div class="typing-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <span>Analyzing with AI...</span>
+                            </div>
+                        </div>
+
+                        <!-- Document Upload -->
+                        <div class="upload-section">
+                            <div class="section-header">
+                                <h3>Document Processing</h3>
+                                <div class="processing-stats">
+                                    <span id="processingQueue">Queue: 0</span>
+                                </div>
+                            </div>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-icon">📁</div>
+                                <p><strong>Drop files here or click to upload</strong></p>
+                                <p class="upload-hint">Supports PDF, DOCX, TXT, MD • Max 10MB</p>
+                                <input type="file" id="fileInput" accept=".pdf,.txt,.docx,.md" multiple hidden>
+                            </div>
+                            <div class="upload-progress hidden" id="uploadProgress">
+                                <div class="progress-info">
+                                    <span id="progressFile">Processing...</span>
+                                    <span id="progressPercent">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                </div>
+                                <div class="progress-details">
+                                    <span id="progressStage">Extracting text...</span>
+                                </div>
+                            </div>
+                            <div class="uploaded-docs" id="uploadedDocs"></div>
+                        </div>
+                    </div>
+
+                    <!-- Center: 3D Graph -->
+                    <div class="demo-panel demo-panel--center">
+                        <div class="graph-header">
+                            <h3>3D Knowledge Graph</h3>
+                            <div class="graph-controls">
+                                <button id="resetViewBtn" class="btn btn--outline btn--sm">🎯 Reset</button>
+                                <button id="layoutBtn" class="btn btn--outline btn--sm">🔄 Layout</button>
+                                <button id="exportBtn" class="btn btn--outline btn--sm">💾 Export</button>
+                            </div>
+                        </div>
+                        <div class="canvas-container">
+                            <div id="graph-canvas"></div>
+                            <div class="canvas-overlay">
+                                <div class="graph-stats" id="graphStats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Nodes</span>
+                                        <span class="stat-value" id="nodeCount">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Edges</span>
+                                        <span class="stat-value" id="edgeCount">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">FPS</span>
+                                        <span class="stat-value" id="fpsCount">60</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Details & Search -->
+                    <div class="demo-panel demo-panel--right">
+                        <!-- Search -->
+                        <div class="search-section">
+                            <div class="section-header">
+                                <h3>Search & Filter</h3>
+                            </div>
+                            <input type="text" id="searchInput" class="form-control" placeholder="Search entities...">
+                            <div class="filter-tabs">
+                                <button class="filter-tab active" data-filter="all">All Types</button>
+                                <button class="filter-tab" data-filter="Technology">Tech</button>
+                                <button class="filter-tab" data-filter="Person">People</button>
+                                <button class="filter-tab" data-filter="Organization">Orgs</button>
+                            </div>
+                        </div>
+
+                        <!-- Node Details -->
+                        <div class="details-section">
+                            <div class="section-header">
+                                <h3>Entity Details</h3>
+                            </div>
+                            <div class="node-details hidden" id="nodeDetails">
+                                <div class="node-header">
+                                    <h4 id="detailNodeName">Select Entity</h4>
+                                    <span class="node-type" id="detailNodeType">Type</span>
+                                </div>
+                                <div class="node-description">
+                                    <p id="detailNodeDesc">Description will appear here</p>
+                                </div>
+                                <div class="connections">
+                                    <h5>Connected Entities</h5>
+                                    <div id="detailConnections" class="connections-list"></div>
+                                </div>
+                                <div class="detail-actions">
+                                    <button id="editNodeBtn" class="btn btn--outline btn--sm">✏️ Edit</button>
+                                    <button id="deleteNodeBtn" class="btn btn--outline btn--sm">🗑️ Delete</button>
+                                </div>
+                            </div>
+                            <div class="no-selection" id="noSelection">
+                                <div class="empty-state">
+                                    <div class="empty-icon">🎯</div>
+                                    <p>Click on an entity in the graph to view details and connections</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sample Data -->
+                        <div class="sample-section">
+                            <button id="loadSampleBtn" class="btn btn--secondary btn--full-width">📊 Load Sample Data</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LLM Providers Section -->
+            <section id="providers-section" class="content-section">
+                <div class="container">
+                    <h2>LLM Provider Integration</h2>
+                    <p class="section-subtitle">Multi-provider architecture with automatic failover and load balancing</p>
+                    
+                    <div class="providers-grid" id="providersGrid"></div>
+
+                    <!-- Performance Metrics -->
+                    <div class="metrics-section">
+                        <h3>Performance Metrics</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <h4>Response Time</h4>
+                                <div class="chart-container" style="position: relative; height: 200px;">
+                                    <canvas id="responseTimeChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <h4>Provider Usage</h4>
+                                <div class="chart-container" style="position: relative; height: 200px;">
+                                    <canvas id="providerUsageChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Architecture Section -->
+            <section id="architecture-section" class="content-section">
+                <div class="container">
+                    <h2>System Architecture</h2>
+                    <p class="section-subtitle">Scalable, microservices-based architecture for enterprise deployment</p>
+                    
+                    <!-- Architecture Diagram -->
+                    <div class="architecture-diagram">
+                        <div class="arch-layer">
+                            <h4>Frontend Layer</h4>
+                            <div class="arch-components">
+                                <div class="arch-component frontend">
+                                    <strong>React UI</strong>
+                                    <span>Three.js • D3.js • WebSocket</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="arch-layer">
+                            <h4>API Gateway</h4>
+                            <div class="arch-components">
+                                <div class="arch-component api">
+                                    <strong>FastAPI</strong>
+                                    <span>Rate Limiting • Auth • Routing</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="arch-layer">
+                            <h4>Processing Layer</h4>
+                            <div class="arch-components">
+                                <div class="arch-component processing">
+                                    <strong>LangChain</strong>
+                                    <span>Entity Extraction</span>
+                                </div>
+                                <div class="arch-component processing">
+                                    <strong>Embeddings</strong>
+                                    <span>Vector Generation</span>
+                                </div>
+                                <div class="arch-component processing">
+                                    <strong>Graph Builder</strong>
+                                    <span>Relationship Mapping</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="arch-layer">
+                            <h4>Storage Layer</h4>
+                            <div class="arch-components">
+                                <div class="arch-component storage">
+                                    <strong>Neo4j</strong>
+                                    <span>Graph Database</span>
+                                </div>
+                                <div class="arch-component storage">
+                                    <strong>ChromaDB</strong>
+                                    <span>Vector Store</span>
+                                </div>
+                                <div class="arch-component storage">
+                                    <strong>Redis</strong>
+                                    <span>Caching</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Status -->
+                    <div class="service-status-section">
+                        <h3>Service Status</h3>
+                        <div class="services-grid" id="servicesGrid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deployment Section -->
+            <section id="deployment-section" class="content-section">
+                <div class="container">
+                    <h2>Deployment</h2>
+                    <p class="section-subtitle">One-click deployment with Docker Compose</p>
+                    
+                    <!-- Deployment Steps -->
+                    <div class="deployment-steps" id="deploymentSteps"></div>
+
+                    <!-- Configuration -->
+                    <div class="config-section">
+                        <h3>Configuration</h3>
+                        <div class="config-tabs">
+                            <button class="config-tab active" data-config="env">Environment</button>
+                            <button class="config-tab" data-config="docker">Docker</button>
+                            <button class="config-tab" data-config="api">API Keys</button>
+                        </div>
+                        <div class="config-content" id="configContent"></div>
+                    </div>
+
+                    <!-- Download Section -->
+                    <div class="download-section">
+                        <h3>Download & Deploy</h3>
+                        <div class="download-options">
+                            <button class="btn btn--primary btn--lg" id="downloadBtn">📦 Download Full Stack</button>
+                            <button class="btn btn--outline btn--lg" id="githubBtn">🔗 View on GitHub</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p id="loadingText">Initializing...</p>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <div id="notifications" class="notifications-container"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Providers - Knowledge Graph 3D</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/llm-providers.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-brand">
+                <h1>🧠 Knowledge Graph 3D</h1>
+            </div>
+            <div class="nav-links">
+                <a href="live-demo.html" class="nav-link">Live Demo</a>
+                <a href="llm-providers.html" class="nav-link active">LLM Providers</a>
+                <a href="architecture.html" class="nav-link">Architecture</a>
+                <a href="deploy.html" class="nav-link">Deploy</a>
+                <a href="/" class="nav-link">Main App</a>
+            </div>
+        </nav>
+
+        <div class="providers-container">
+            <!-- Header -->
+            <div class="providers-header">
+                <h2>🤖 LLM Provider Management</h2>
+                <p>Manage your local Ollama models with llama3.2:3b and other language models</p>
+                <div class="provider-status" id="providerStatus">
+                    <span class="status-indicator"></span>
+                    <span id="statusText">Loading...</span>
+                </div>
+            </div>
+
+            <!-- Provider Dashboard -->
+            <div class="providers-content">
+                <!-- Current Model Section -->
+                <div class="provider-section">
+                    <div class="section-header">
+                        <h3>🎯 Active Model</h3>
+                        <button class="btn btn-primary" id="refreshBtn">Refresh Status</button>
+                    </div>
+
+                    <div class="active-model-card" id="activeModelCard">
+                        <div class="model-info">
+                            <div class="model-name">Loading...</div>
+                            <div class="model-details">Checking model status...</div>
+                        </div>
+                        <div class="model-actions">
+                            <button class="btn btn-outline" id="testModelBtn">Test Model</button>
+                            <button class="btn btn-secondary" id="benchmarkBtn">Run Benchmark</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Available Models Section -->
+                <div class="provider-section">
+                    <div class="section-header">
+                        <h3>📦 Available Models</h3>
+                        <div class="header-actions">
+                            <select id="sortSelect" class="form-control">
+                                <option value="name">Sort by Name</option>
+                                <option value="size">Sort by Size</option>
+                                <option value="modified">Sort by Date</option>
+                            </select>
+                            <button class="btn btn-success" id="pullModelBtn">Pull New Model</button>
+                        </div>
+                    </div>
+
+                    <div class="models-grid" id="modelsGrid">
+                        <div class="loading-placeholder">
+                            <div class="loading-spinner"></div>
+                            <p>Loading available models...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Models -->
+                <div class="provider-section">
+                    <div class="section-header">
+                        <h3>⭐ Recommended Models</h3>
+                    </div>
+
+                    <div class="recommended-models">
+                        <div class="recommended-model">
+                            <div class="recommendation-badge">Recommended</div>
+                            <h4>🦙 Llama 3.2:3b</h4>
+                            <p>Perfect balance of performance and efficiency for knowledge graph tasks</p>
+                            <div class="model-specs">
+                                <span class="spec">3B parameters</span>
+                                <span class="spec">~2GB RAM</span>
+                                <span class="spec">Fast inference</span>
+                            </div>
+                            <button class="btn btn-primary pull-model-btn" data-model="llama3.2:3b">
+                                Pull Model
+                            </button>
+                        </div>
+
+                        <div class="recommended-model">
+                            <div class="recommendation-badge">Lightweight</div>
+                            <h4>🦙 Llama 3.2:1b</h4>
+                            <p>Ultra-lightweight model for resource-constrained environments</p>
+                            <div class="model-specs">
+                                <span class="spec">1B parameters</span>
+                                <span class="spec">~1GB RAM</span>
+                                <span class="spec">Very fast</span>
+                            </div>
+                            <button class="btn btn-outline pull-model-btn" data-model="llama3.2:1b">
+                                Pull Model
+                            </button>
+                        </div>
+
+                        <div class="recommended-model">
+                            <div class="recommendation-badge">Powerful</div>
+                            <h4>🦙 Llama 3.2:8b</h4>
+                            <p>Higher accuracy for complex reasoning and analysis tasks</p>
+                            <div class="model-specs">
+                                <span class="spec">8B parameters</span>
+                                <span class="spec">~8GB RAM</span>
+                                <span class="spec">Best quality</span>
+                            </div>
+                            <button class="btn btn-outline pull-model-btn" data-model="llama3.2:8b">
+                                Pull Model
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Performance -->
+                <div class="provider-section">
+                    <div class="section-header">
+                        <h3>📊 Model Performance</h3>
+                        <button class="btn btn-outline" id="runBenchmarkBtn">Run Full Benchmark</button>
+                    </div>
+
+                    <div class="performance-dashboard" id="performanceDashboard">
+                        <div class="performance-metric">
+                            <div class="metric-label">Average Response Time</div>
+                            <div class="metric-value" id="avgResponseTime">-</div>
+                        </div>
+                        <div class="performance-metric">
+                            <div class="metric-label">Tokens per Second</div>
+                            <div class="metric-value" id="tokensPerSecond">-</div>
+                        </div>
+                        <div class="performance-metric">
+                            <div class="metric-label">Memory Usage</div>
+                            <div class="metric-value" id="memoryUsage">-</div>
+                        </div>
+                        <div class="performance-metric">
+                            <div class="metric-label">Accuracy Score</div>
+                            <div class="metric-value" id="accuracyScore">-</div>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-results" id="benchmarkResults" style="display: none;">
+                        <h4>Latest Benchmark Results</h4>
+                        <div class="benchmark-chart" id="benchmarkChart"></div>
+                    </div>
+                </div>
+
+                <!-- Model Comparison -->
+                <div class="provider-section">
+                    <div class="section-header">
+                        <h3>⚖️ Model Comparison</h3>
+                    </div>
+
+                    <div class="comparison-table">
+                        <table id="comparisonTable">
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Parameters</th>
+                                    <th>Memory</th>
+                                    <th>Speed</th>
+                                    <th>Quality</th>
+                                    <th>Use Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>llama3.2:1b</strong></td>
+                                    <td>1B</td>
+                                    <td>~1GB</td>
+                                    <td>⭐⭐⭐⭐⭐</td>
+                                    <td>⭐⭐⭐</td>
+                                    <td>Quick responses, basic tasks</td>
+                                </tr>
+                                <tr class="recommended-row">
+                                    <td><strong>llama3.2:3b</strong> 🎯</td>
+                                    <td>3B</td>
+                                    <td>~2GB</td>
+                                    <td>⭐⭐⭐⭐</td>
+                                    <td>⭐⭐⭐⭐</td>
+                                    <td>Knowledge graphs, entity extraction</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>llama3.2:8b</strong></td>
+                                    <td>8B</td>
+                                    <td>~8GB</td>
+                                    <td>⭐⭐⭐</td>
+                                    <td>⭐⭐⭐⭐⭐</td>
+                                    <td>Complex reasoning, research</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>codellama:7b</strong></td>
+                                    <td>7B</td>
+                                    <td>~7GB</td>
+                                    <td>⭐⭐⭐</td>
+                                    <td>⭐⭐⭐⭐</td>
+                                    <td>Code generation, programming</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- System Resources -->
+                <div class="provider-section">
+                    <div class="section-header">
+                        <h3>💻 System Resources</h3>
+                    </div>
+
+                    <div class="resource-monitors">
+                        <div class="resource-monitor">
+                            <div class="monitor-label">CPU Usage</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="cpuProgress"></div>
+                            </div>
+                            <div class="monitor-value" id="cpuValue">0%</div>
+                        </div>
+
+                        <div class="resource-monitor">
+                            <div class="monitor-label">Memory Usage</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="memoryProgress"></div>
+                            </div>
+                            <div class="monitor-value" id="memoryValue">0%</div>
+                        </div>
+
+                        <div class="resource-monitor">
+                            <div class="monitor-label">Ollama Status</div>
+                            <div class="status-indicator-large" id="ollamaStatusIndicator"></div>
+                            <div class="monitor-value" id="ollamaStatusText">Checking...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for pulling models -->
+        <div class="modal" id="pullModelModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Pull New Model</h3>
+                    <button class="modal-close" id="closePullModal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="modelNameInput">Model Name:</label>
+                        <input type="text" id="modelNameInput" class="form-control" placeholder="e.g., llama3.2:3b">
+                        <small>Enter the exact model name from Ollama library</small>
+                    </div>
+                    <div class="pull-progress" id="pullProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="pullProgressFill"></div>
+                        </div>
+                        <div class="progress-text" id="pullProgressText">Preparing download...</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="cancelPullBtn">Cancel</button>
+                    <button class="btn btn-primary" id="startPullBtn">Start Pull</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Model Modal -->
+        <div class="modal" id="testModelModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Test Model Performance</h3>
+                    <button class="modal-close" id="closeTestModal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="test-input">
+                        <label for="testPrompt">Test Prompt:</label>
+                        <textarea id="testPrompt" class="form-control" rows="3" placeholder="Enter a test prompt to evaluate the model...">What is artificial intelligence and how does it work?</textarea>
+                    </div>
+                    <div class="test-results" id="testResults" style="display: none;">
+                        <h4>Test Results</h4>
+                        <div class="test-response" id="testResponse"></div>
+                        <div class="test-metrics" id="testMetrics"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="closeTestBtn">Close</button>
+                    <button class="btn btn-primary" id="runTestBtn">Run Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/llm-providers.js"></script>
+</body>
+</html>

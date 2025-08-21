@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.db
+*.sqlite3
+
+# Virtual environment
+.venv/
+env/
+venv/
+ENV/
+graphql/   # your virtual environment
+graphql/
+# Environment variables
+.env
+*.env
+
+# Logs
+logs/
+*.log
+
+# Byte-compiled / optimized / DLL files
+*.so
+*.dll
+*.dylib
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+*.iml
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.next/
+
+# Static files (optional, if generated at runtime)
+# static/
+
+# Uploads (optional: ignore if user uploads shouldn’t go in repo)
+uploads/
+
+# Test / cache
+.pytest_cache/
+.mypy_cache/
+__snapshots__/
+
+# Scripts / build artifacts
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Coverage
+.coverage
+htmlcov/
+.tox/
+
+
+# main_corrected.py/

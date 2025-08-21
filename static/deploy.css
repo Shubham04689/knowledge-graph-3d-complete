@@ -1,0 +1,512 @@
+/* Deploy page specific styles */
+.deploy-container {
+    min-height: 100vh;
+    background: var(--color-background);
+    padding-top: 80px;
+}
+
+.deploy-header {
+    text-align: center;
+    padding: 2rem 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    margin-bottom: 2rem;
+}
+
+.deploy-header h2 {
+    font-size: 2.5rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+}
+
+.deploy-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin: 0 0 1rem 0;
+}
+
+.deploy-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00ff88;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.deploy-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.deploy-section {
+    background: var(--color-surface);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px var(--shadow-color);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--color-border);
+}
+
+.section-header h3 {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin: 0;
+}
+
+/* Status Dashboard */
+.status-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.status-card {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.status-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.status-icon {
+    font-size: 2.5rem;
+    opacity: 0.8;
+}
+
+.status-info {
+    flex: 1;
+}
+
+.status-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--color-text);
+    font-size: 1.1rem;
+}
+
+.status-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+.status-details {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+.status-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+}
+
+/* Setup Container */
+.setup-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.setup-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+.setup-option {
+    background: var(--color-background);
+    border: 2px solid var(--color-border);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.setup-option:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px var(--shadow-color);
+}
+
+.setup-option h4 {
+    color: var(--color-primary);
+    margin: 0 0 1rem 0;
+    font-size: 1.3rem;
+}
+
+.setup-option p {
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.setup-option ul {
+    text-align: left;
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.setup-option li {
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+}
+
+.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    min-width: 200px;
+}
+
+/* Setup Progress */
+.setup-progress {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 2rem;
+}
+
+.setup-progress h4 {
+    color: var(--color-primary);
+    margin: 0 0 1.5rem 0;
+    font-size: 1.2rem;
+}
+
+.progress-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.progress-step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.progress-step.active {
+    background: var(--color-surface);
+    border-left: 4px solid var(--color-primary);
+}
+
+.progress-step.completed {
+    background: #d4edda;
+    border-left: 4px solid #28a745;
+}
+
+.progress-step.failed {
+    background: #f8d7da;
+    border-left: 4px solid #dc3545;
+}
+
+.step-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    flex-shrink: 0;
+    background: var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+.progress-step.active .step-icon {
+    background: var(--color-primary);
+    color: white;
+}
+
+.progress-step.completed .step-icon {
+    background: #28a745;
+    color: white;
+}
+
+.progress-step.failed .step-icon {
+    background: #dc3545;
+    color: white;
+}
+
+.step-info {
+    flex: 1;
+}
+
+.step-name {
+    font-weight: bold;
+    color: var(--color-text);
+    margin-bottom: 0.25rem;
+}
+
+.step-description {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.progress-bar {
+    background: var(--color-surface);
+    border-radius: 8px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    border-radius: 8px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.progress-text {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+/* System Logs */
+.logs-container {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.log-tabs {
+    display: flex;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.log-tab {
+    background: none;
+    border: none;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    transition: all 0.2s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.log-tab:hover {
+    color: var(--color-text);
+    background: var(--color-background);
+}
+
+.log-tab.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+    background: var(--color-background);
+}
+
+.log-viewer {
+    height: 400px;
+    overflow-y: auto;
+    padding: 1rem;
+    background: #1a1a1a;
+    color: #e8e8e8;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+}
+
+.log-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.log-entry {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+    word-wrap: break-word;
+}
+
+.log-time {
+    color: #888;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+}
+
+.log-level {
+    flex-shrink: 0;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.log-level.info {
+    background: #17a2b8;
+    color: white;
+}
+
+.log-level.success {
+    background: #28a745;
+    color: white;
+}
+
+.log-level.warning {
+    background: #ffc107;
+    color: #212529;
+}
+
+.log-level.error {
+    background: #dc3545;
+    color: white;
+}
+
+.log-message {
+    flex: 1;
+    color: #e8e8e8;
+}
+
+.log-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Troubleshooting */
+.troubleshooting-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.issue-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.issue-item {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1rem;
+    transition: all 0.2s ease;
+}
+
+.issue-item:hover {
+    border-color: var(--color-primary);
+}
+
+.issue-title {
+    font-weight: bold;
+    color: var(--color-text);
+    margin-bottom: 0.25rem;
+}
+
+.issue-description {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.issue-solutions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Loading States */
+.loading-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .deploy-content {
+        padding: 0 1rem;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .status-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .status-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .setup-options {
+        grid-template-columns: 1fr;
+    }
+
+    .log-tabs {
+        flex-wrap: wrap;
+    }
+
+    .issue-item {
+        text-align: center;
+    }
+
+    .issue-solutions {
+        justify-content: center;
+    }
+}
