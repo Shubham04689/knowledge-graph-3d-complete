@@ -1,0 +1,117 @@
+{
+  "name": "Knowledge Graph 3D",
+  "short_name": "KG3D",
+  "version": "2.0.0",
+  "description": "AI-powered 3D knowledge graph visualization with document parsing and chat",
+  "manifest_version": 2,
+  
+  "start_url": "/static/live-demo.html",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#4f46e5",
+  "background_color": "#f8f9fa",
+  
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  
+  "categories": ["productivity", "education", "developer"],
+  "keywords": ["knowledge graph", "3D visualization", "AI", "document analysis", "LLM"],
+  
+  "screenshots": [
+    {
+      "src": "/static/screenshots/demo.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  
+  "shortcuts": [
+    {
+      "name": "Live Demo",
+      "short_name": "Demo",
+      "description": "Try the interactive demo",
+      "url": "/static/live-demo.html",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>",
+          "sizes": "any"
+        }
+      ]
+    },
+    {
+      "name": "Document Parser",
+      "short_name": "Parser",
+      "description": "Parse documents into 3D graphs",
+      "url": "/static/document-parser.html",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>",
+          "sizes": "any"
+        }
+      ]
+    },
+    {
+      "name": "LLM Providers",
+      "short_name": "LLM",
+      "description": "Configure AI models",
+      "url": "/static/llm-providers.html",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>",
+          "sizes": "any"
+        }
+      ]
+    }
+  ],
+  
+  "permissions": [
+    "storage",
+    "notifications"
+  ],
+  
+  "author": "Knowledge Graph 3D Team",
+  "license": "MIT",
+  "homepage_url": "https://github.com/knowledge-graph-3d",
+  
+  "related_applications": [],
+  "prefer_related_applications": false,
+  
+  "file_handlers": [
+    {
+      "action": "/static/document-parser.html",
+      "accept": {
+        "application/pdf": [".pdf"],
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
+        "text/plain": [".txt"],
+        "text/markdown": [".md"]
+      }
+    }
+  ],
+  
+  "share_target": {
+    "action": "/static/document-parser.html",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "documents",
+          "accept": ["application/pdf", "text/plain", ".docx", ".md"]
+        }
+      ]
+    }
+  },
+  
+  "protocol_handlers": [
+    {
+      "protocol": "web+kg3d",
+      "url": "/static/live-demo.html?data=%s"
+    }
+  ]
+}

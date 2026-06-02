@@ -1,0 +1,86 @@
+{
+  "ollama": {
+    "id": "ollama",
+    "name": "Ollama (Local)",
+    "type": "ollama",
+    "api_key": null,
+    "base_url": "http://localhost:11434",
+    "organization_id": null,
+    "is_active": true,
+    "is_local": true,
+    "config": {
+      "description": "Local Ollama instance for running LLMs",
+      "default_temperature": 0.7,
+      "supports_streaming": true,
+      "max_context_tokens": 4096
+    }
+  },
+  "openai_example": {
+    "id": "openai_example",
+    "name": "OpenAI GPT",
+    "type": "openai",
+    "api_key": "your-openai-api-key-here",
+    "base_url": "https://api.openai.com/v1",
+    "organization_id": null,
+    "is_active": true,
+    "is_local": false,
+    "config": {
+      "description": "OpenAI GPT models via API",
+      "default_temperature": 0.7,
+      "supports_streaming": true,
+      "max_context_tokens": 16384,
+      "cost_per_1k_tokens": 0.002
+    }
+  },
+  "anthropic_example": {
+    "id": "anthropic_example",
+    "name": "Claude (Anthropic)",
+    "type": "anthropic",
+    "api_key": "your-anthropic-api-key-here",
+    "base_url": "https://api.anthropic.com",
+    "organization_id": null,
+    "is_active": true,
+    "is_local": false,
+    "config": {
+      "description": "Anthropic Claude models",
+      "default_temperature": 0.7,
+      "supports_streaming": true,
+      "max_context_tokens": 200000,
+      "cost_per_1k_tokens": 0.003
+    }
+  },
+  "gemini_example": {
+    "id": "gemini_example",
+    "name": "Google Gemini",
+    "type": "gemini",
+    "api_key": "your-google-api-key-here",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta",
+    "organization_id": null,
+    "is_active": true,
+    "is_local": false,
+    "config": {
+      "description": "Google Gemini AI models",
+      "default_temperature": 0.7,
+      "supports_streaming": false,
+      "max_context_tokens": 30720,
+      "cost_per_1k_tokens": 0.001
+    }
+  },
+  "huggingface_example": {
+    "id": "huggingface_example",
+    "name": "HuggingFace Inference",
+    "type": "huggingface",
+    "api_key": "your-huggingface-token-here",
+    "base_url": "https://api-inference.huggingface.co",
+    "organization_id": null,
+    "is_active": true,
+    "is_local": false,
+    "config": {
+      "description": "HuggingFace Inference API",
+      "default_temperature": 0.7,
+      "supports_streaming": false,
+      "max_context_tokens": 2048,
+      "cost_per_1k_tokens": 0.0001
+    }
+  }
+}

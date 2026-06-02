@@ -3,305 +3,876 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LLM Providers - Knowledge Graph 3D</title>
+    <title>LLM Providers Management - Knowledge Graph 3D</title>
+    
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="/static/styles.css">
-    <link rel="stylesheet" href="/static/llm-providers.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Manage your LLM providers and models for Knowledge Graph 3D">
+    <meta name="keywords" content="LLM, AI, providers, models, ollama, openai, anthropic">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
 </head>
 <body>
-    <div id="app">
-        <!-- Navigation -->
-        <nav class="main-nav">
+    <!-- Loading Overlay -->
+    <div id="globalLoading" class="global-loading hidden">
+        <div class="loading-content">
+            <div class="loading-spinner-large"></div>
+            <h3>Loading LLM Providers...</h3>
+            <p id="loadingMessage">Initializing system components</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
             <div class="nav-brand">
-                <h1>🧠 Knowledge Graph 3D</h1>
+                <a href="/" class="brand-link">
+                    <i class="fas fa-brain"></i>
+                    <h1>Knowledge Graph 3D</h1>
+                </a>
             </div>
             <div class="nav-links">
-                <a href="live-demo.html" class="nav-link">Live Demo</a>
-                <a href="llm-providers.html" class="nav-link active">LLM Providers</a>
-                <a href="architecture.html" class="nav-link">Architecture</a>
-                <a href="deploy.html" class="nav-link">Deploy</a>
-                <a href="/" class="nav-link">Main App</a>
+                <a href="/static/live-demo.html" class="nav-link" title="Try the live demo">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Live Demo</span>
+                </a>
+                <a href="/static/llm-providers.html" class="nav-link active" title="Manage LLM providers">
+                    <i class="fas fa-robot"></i>
+                    <span>LLM Providers</span>
+                </a>
+                <a href="/static/architecture.html" class="nav-link" title="System architecture">
+                    <i class="fas fa-sitemap"></i>
+                    <span>Architecture</span>
+                </a>
+                <a href="/static/deploy.html" class="nav-link" title="Deployment guide">
+                    <i class="fas fa-rocket"></i>
+                    <span>Deploy</span>
+                </a>
             </div>
-        </nav>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" title="Toggle dark/light theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="helpToggle" class="help-toggle" title="Show help">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
 
-        <div class="providers-container">
-            <!-- Header -->
-            <div class="providers-header">
-                <h2>🤖 LLM Provider Management</h2>
-                <p>Manage your local Ollama models with llama3.2:3b and other language models</p>
-                <div class="provider-status" id="providerStatus">
-                    <span class="status-indicator"></span>
-                    <span id="statusText">Loading...</span>
+    <!-- Main Container -->
+    <main class="providers-container" role="main">
+        <!-- Page Header -->
+        <header class="page-header">
+            <div class="header-content">
+                <div class="header-title">
+                    <h1>
+                        <i class="fas fa-robot"></i>
+                        LLM Provider Management
+                    </h1>
+                    <p class="header-subtitle">
+                        Configure and manage your language model providers for optimal knowledge graph generation
+                    </p>
+                </div>
+                
+                <!-- System Status Bar -->
+                <div class="system-status-bar" id="systemStatusBar">
+                    <div class="status-item">
+                        <div class="status-indicator" id="systemStatusIndicator"></div>
+                        <div class="status-info">
+                            <span class="status-label">System Status</span>
+                            <span class="status-value" id="systemStatusText">Initializing...</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-info">
+                            <span class="status-label">Active Providers</span>
+                            <span class="status-value" id="activeProvidersCount">0</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-info">
+                            <span class="status-label">Available Models</span>
+                            <span class="status-value" id="availableModelsCount">0</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <button id="refreshSystemStatus" class="status-refresh-btn" title="Refresh system status">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Alert Banner -->
+                <div id="alertBanner" class="alert-banner hidden" role="alert">
+                    <div class="alert-content">
+                        <div class="alert-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="alert-text">
+                            <h4 id="alertTitle">Configuration Required</h4>
+                            <p id="alertMessage">No default provider and model selected. Please configure a default setup to start using the system.</p>
+                        </div>
+                        <div class="alert-actions">
+                            <button id="quickSetupBtn" class="btn btn-primary btn-sm">
+                                <i class="fas fa-magic"></i>
+                                Quick Setup
+                            </button>
+                            <button id="dismissAlertBtn" class="btn btn-outline btn-sm">
+                                <i class="fas fa-times"></i>
+                                Dismiss
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </header>
 
-            <!-- Provider Dashboard -->
-            <div class="providers-content">
-                <!-- Current Model Section -->
-                <div class="provider-section">
-                    <div class="section-header">
-                        <h3>🎯 Active Model</h3>
-                        <button class="btn btn-primary" id="refreshBtn">Refresh Status</button>
-                    </div>
-
-                    <div class="active-model-card" id="activeModelCard">
-                        <div class="model-info">
-                            <div class="model-name">Loading...</div>
-                            <div class="model-details">Checking model status...</div>
-                        </div>
-                        <div class="model-actions">
-                            <button class="btn btn-outline" id="testModelBtn">Test Model</button>
-                            <button class="btn btn-secondary" id="benchmarkBtn">Run Benchmark</button>
+        <!-- Current Configuration Panel -->
+        <section class="current-config-panel" id="currentConfigPanel">
+            <div class="panel-header">
+                <h2>
+                    <i class="fas fa-cog"></i>
+                    Current Configuration
+                </h2>
+                <div class="panel-actions">
+                    <button id="exportConfigBtn" class="btn btn-outline btn-sm" title="Export configuration">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                    <button id="importConfigBtn" class="btn btn-outline btn-sm" title="Import configuration">
+                        <i class="fas fa-upload"></i>
+                        Import
+                    </button>
+                </div>
+            </div>
+            
+            <div class="config-display">
+                <div class="config-section">
+                    <h3>Default Provider</h3>
+                    <div class="config-value-container">
+                        <div class="config-value" id="currentProviderDisplay">
+                            <div class="config-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="config-info">
+                                <span class="config-name" id="currentProviderName">None selected</span>
+                                <span class="config-type" id="currentProviderType"></span>
+                            </div>
+                            <div class="config-status" id="currentProviderStatus">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Available Models Section -->
-                <div class="provider-section">
-                    <div class="section-header">
-                        <h3>📦 Available Models</h3>
-                        <div class="header-actions">
-                            <select id="sortSelect" class="form-control">
-                                <option value="name">Sort by Name</option>
-                                <option value="size">Sort by Size</option>
-                                <option value="modified">Sort by Date</option>
+                <div class="config-section">
+                    <h3>Default Model</h3>
+                    <div class="config-value-container">
+                        <div class="config-value" id="currentModelDisplay">
+                            <div class="config-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="config-info">
+                                <span class="config-name" id="currentModelName">None selected</span>
+                                <span class="config-specs" id="currentModelSpecs"></span>
+                            </div>
+                            <div class="config-status" id="currentModelStatus">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="config-actions">
+                    <button id="testConfigBtn" class="btn btn-success" title="Test current configuration">
+                        <i class="fas fa-play"></i>
+                        Test Configuration
+                    </button>
+                    <button id="clearConfigBtn" class="btn btn-outline" title="Clear current configuration">
+                        <i class="fas fa-trash"></i>
+                        Clear Configuration
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Providers Management Section -->
+        <section class="providers-section" id="providersSection">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>
+                        <i class="fas fa-server"></i>
+                        LLM Providers
+                    </h2>
+                    <p class="section-subtitle">Manage your connected language model providers</p>
+                </div>
+                
+                <div class="section-controls">
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" id="providerSearch" placeholder="Search providers..." class="search-input">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <div class="filter-dropdown">
+                            <select id="providerFilter" class="filter-select">
+                                <option value="all">All Providers</option>
+                                <option value="active">Active Only</option>
+                                <option value="local">Local Only</option>
+                                <option value="remote">Remote Only</option>
+                                <option value="errors">With Errors</option>
                             </select>
-                            <button class="btn btn-success" id="pullModelBtn">Pull New Model</button>
                         </div>
                     </div>
-
-                    <div class="models-grid" id="modelsGrid">
-                        <div class="loading-placeholder">
-                            <div class="loading-spinner"></div>
-                            <p>Loading available models...</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Recommended Models -->
-                <div class="provider-section">
-                    <div class="section-header">
-                        <h3>⭐ Recommended Models</h3>
-                    </div>
-
-                    <div class="recommended-models">
-                        <div class="recommended-model">
-                            <div class="recommendation-badge">Recommended</div>
-                            <h4>🦙 Llama 3.2:3b</h4>
-                            <p>Perfect balance of performance and efficiency for knowledge graph tasks</p>
-                            <div class="model-specs">
-                                <span class="spec">3B parameters</span>
-                                <span class="spec">~2GB RAM</span>
-                                <span class="spec">Fast inference</span>
-                            </div>
-                            <button class="btn btn-primary pull-model-btn" data-model="llama3.2:3b">
-                                Pull Model
-                            </button>
-                        </div>
-
-                        <div class="recommended-model">
-                            <div class="recommendation-badge">Lightweight</div>
-                            <h4>🦙 Llama 3.2:1b</h4>
-                            <p>Ultra-lightweight model for resource-constrained environments</p>
-                            <div class="model-specs">
-                                <span class="spec">1B parameters</span>
-                                <span class="spec">~1GB RAM</span>
-                                <span class="spec">Very fast</span>
-                            </div>
-                            <button class="btn btn-outline pull-model-btn" data-model="llama3.2:1b">
-                                Pull Model
-                            </button>
-                        </div>
-
-                        <div class="recommended-model">
-                            <div class="recommendation-badge">Powerful</div>
-                            <h4>🦙 Llama 3.2:8b</h4>
-                            <p>Higher accuracy for complex reasoning and analysis tasks</p>
-                            <div class="model-specs">
-                                <span class="spec">8B parameters</span>
-                                <span class="spec">~8GB RAM</span>
-                                <span class="spec">Best quality</span>
-                            </div>
-                            <button class="btn btn-outline pull-model-btn" data-model="llama3.2:8b">
-                                Pull Model
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Model Performance -->
-                <div class="provider-section">
-                    <div class="section-header">
-                        <h3>📊 Model Performance</h3>
-                        <button class="btn btn-outline" id="runBenchmarkBtn">Run Full Benchmark</button>
-                    </div>
-
-                    <div class="performance-dashboard" id="performanceDashboard">
-                        <div class="performance-metric">
-                            <div class="metric-label">Average Response Time</div>
-                            <div class="metric-value" id="avgResponseTime">-</div>
-                        </div>
-                        <div class="performance-metric">
-                            <div class="metric-label">Tokens per Second</div>
-                            <div class="metric-value" id="tokensPerSecond">-</div>
-                        </div>
-                        <div class="performance-metric">
-                            <div class="metric-label">Memory Usage</div>
-                            <div class="metric-value" id="memoryUsage">-</div>
-                        </div>
-                        <div class="performance-metric">
-                            <div class="metric-label">Accuracy Score</div>
-                            <div class="metric-value" id="accuracyScore">-</div>
-                        </div>
-                    </div>
-
-                    <div class="benchmark-results" id="benchmarkResults" style="display: none;">
-                        <h4>Latest Benchmark Results</h4>
-                        <div class="benchmark-chart" id="benchmarkChart"></div>
-                    </div>
-                </div>
-
-                <!-- Model Comparison -->
-                <div class="provider-section">
-                    <div class="section-header">
-                        <h3>⚖️ Model Comparison</h3>
-                    </div>
-
-                    <div class="comparison-table">
-                        <table id="comparisonTable">
-                            <thead>
-                                <tr>
-                                    <th>Model</th>
-                                    <th>Parameters</th>
-                                    <th>Memory</th>
-                                    <th>Speed</th>
-                                    <th>Quality</th>
-                                    <th>Use Case</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>llama3.2:1b</strong></td>
-                                    <td>1B</td>
-                                    <td>~1GB</td>
-                                    <td>⭐⭐⭐⭐⭐</td>
-                                    <td>⭐⭐⭐</td>
-                                    <td>Quick responses, basic tasks</td>
-                                </tr>
-                                <tr class="recommended-row">
-                                    <td><strong>llama3.2:3b</strong> 🎯</td>
-                                    <td>3B</td>
-                                    <td>~2GB</td>
-                                    <td>⭐⭐⭐⭐</td>
-                                    <td>⭐⭐⭐⭐</td>
-                                    <td>Knowledge graphs, entity extraction</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>llama3.2:8b</strong></td>
-                                    <td>8B</td>
-                                    <td>~8GB</td>
-                                    <td>⭐⭐⭐</td>
-                                    <td>⭐⭐⭐⭐⭐</td>
-                                    <td>Complex reasoning, research</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>codellama:7b</strong></td>
-                                    <td>7B</td>
-                                    <td>~7GB</td>
-                                    <td>⭐⭐⭐</td>
-                                    <td>⭐⭐⭐⭐</td>
-                                    <td>Code generation, programming</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- System Resources -->
-                <div class="provider-section">
-                    <div class="section-header">
-                        <h3>💻 System Resources</h3>
-                    </div>
-
-                    <div class="resource-monitors">
-                        <div class="resource-monitor">
-                            <div class="monitor-label">CPU Usage</div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" id="cpuProgress"></div>
-                            </div>
-                            <div class="monitor-value" id="cpuValue">0%</div>
-                        </div>
-
-                        <div class="resource-monitor">
-                            <div class="monitor-label">Memory Usage</div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" id="memoryProgress"></div>
-                            </div>
-                            <div class="monitor-value" id="memoryValue">0%</div>
-                        </div>
-
-                        <div class="resource-monitor">
-                            <div class="monitor-label">Ollama Status</div>
-                            <div class="status-indicator-large" id="ollamaStatusIndicator"></div>
-                            <div class="monitor-value" id="ollamaStatusText">Checking...</div>
-                        </div>
+                    
+                    <div class="action-buttons">
+                        <button id="refreshProvidersBtn" class="btn btn-outline" title="Refresh providers list">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh
+                        </button>
+                        <button id="addProviderBtn" class="btn btn-primary" title="Add new provider">
+                            <i class="fas fa-plus"></i>
+                            Add Provider
+                        </button>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Modal for pulling models -->
-        <div class="modal" id="pullModelModal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3>Pull New Model</h3>
-                    <button class="modal-close" id="closePullModal">×</button>
-                </div>
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="modelNameInput">Model Name:</label>
-                        <input type="text" id="modelNameInput" class="form-control" placeholder="e.g., llama3.2:3b">
-                        <small>Enter the exact model name from Ollama library</small>
+            <!-- Provider Statistics -->
+            <div class="provider-stats" id="providerStats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-server"></i>
                     </div>
-                    <div class="pull-progress" id="pullProgress" style="display: none;">
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalProvidersCount">0</span>
+                        <span class="stat-label">Total Providers</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="healthyProvidersCount">0</span>
+                        <span class="stat-label">Healthy</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="localProvidersCount">0</span>
+                        <span class="stat-label">Local</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="remoteProvidersCount">0</span>
+                        <span class="stat-label">Remote</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Providers Grid -->
+            <div class="providers-grid" id="providersGrid">
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <h3>Loading Providers...</h3>
+                    <p>Discovering available language model providers</p>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="providersEmptyState">
+                <div class="empty-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>No Providers Found</h3>
+                <p>Get started by adding your first LLM provider</p>
+                <button class="btn btn-primary" onclick="llmManager.showAddProviderModal()">
+                    <i class="fas fa-plus"></i>
+                    Add Your First Provider
+                </button>
+            </div>
+        </section>
+
+        <!-- Model Selection Section -->
+        <section class="model-selection-section hidden" id="modelSelectionSection">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>
+                        <i class="fas fa-brain"></i>
+                        Models for <span id="selectedProviderName" class="provider-highlight">Provider</span>
+                    </h2>
+                    <p class="section-subtitle">Select and configure models for this provider</p>
+                </div>
+                
+                <div class="section-controls">
+                    <div class="model-view-toggle">
+                        <button id="gridViewBtn" class="view-toggle-btn active" title="Grid view">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button id="listViewBtn" class="view-toggle-btn" title="List view">
+                            <i class="fas fa-list"></i>
+                        </button>
+                        <button id="tableViewBtn" class="view-toggle-btn" title="Table view">
+                            <i class="fas fa-table"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="model-actions">
+                        <button id="pullModelBtn" class="btn btn-outline" title="Pull new model">
+                            <i class="fas fa-download"></i>
+                            Pull Model
+                        </button>
+                        <button id="backToProvidersBtn" class="btn btn-secondary" title="Back to providers">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Providers
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Comparison Table -->
+            <div class="model-comparison-table" id="modelComparisonTable">
+                <div class="table-header">
+                    <h3>
+                        <i class="fas fa-chart-bar"></i>
+                        Model Comparison
+                    </h3>
+                    <div class="table-controls">
+                        <button id="expandTableBtn" class="btn btn-outline btn-sm">
+                            <i class="fas fa-expand"></i>
+                            Expand
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <div class="th-content">
+                                        <i class="fas fa-brain"></i>
+                                        Model
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <i class="fas fa-weight"></i>
+                                        Parameters
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <i class="fas fa-memory"></i>
+                                        Memory
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                        Speed
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <i class="fas fa-star"></i>
+                                        Quality
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <i class="fas fa-tasks"></i>
+                                        Best For
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="th-content">
+                                        <i class="fas fa-cog"></i>
+                                        Actions
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="modelComparisonBody">
+                            <tr>
+                                <td colspan="7" class="loading-cell">
+                                    <div class="loading-spinner-sm"></div>
+                                    <span>Loading model comparison...</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Models Grid -->
+            <div class="models-display" id="modelsDisplay">
+                <div class="models-grid" id="modelsGrid">
+                    <div class="loading-state">
+                        <div class="loading-spinner"></div>
+                        <h3>Loading Models...</h3>
+                        <p>Fetching available models from provider</p>
+                    </div>
+                </div>
+
+                <!-- Models List View -->
+                <div class="models-list hidden" id="modelsList">
+                    <!-- Dynamic content will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Metrics Section -->
+        <section class="performance-section hidden" id="performanceSection">
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-chart-line"></i>
+                    Performance Metrics
+                </h2>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>Response Time</h3>
+                    <div class="metric-value" id="avgResponseTime">--</div>
+                    <div class="metric-trend">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>12% faster</span>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <h3>Tokens/Second</h3>
+                    <div class="metric-value" id="tokensPerSecond">--</div>
+                    <div class="metric-trend">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>5% slower</span>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <h3>Memory Usage</h3>
+                    <div class="metric-value" id="memoryUsage">--</div>
+                    <div class="metric-progress">
                         <div class="progress-bar">
-                            <div class="progress-fill" id="pullProgressFill"></div>
+                            <div class="progress-fill" style="width: 65%"></div>
                         </div>
-                        <div class="progress-text" id="pullProgressText">Preparing download...</div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button class="btn btn-outline" id="cancelPullBtn">Cancel</button>
-                    <button class="btn btn-primary" id="startPullBtn">Start Pull</button>
+                
+                <div class="metric-card">
+                    <h3>Success Rate</h3>
+                    <div class="metric-value" id="successRate">--</div>
+                    <div class="metric-indicator success">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Excellent</span>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
+    </main>
 
-        <!-- Test Model Modal -->
-        <div class="modal" id="testModelModal">
+    <!-- Add Provider Modal -->
+    <div id="addProviderModal" class="modal hidden" role="dialog" aria-labelledby="addProviderTitle" aria-modal="true">
+        <div class="modal-backdrop" aria-hidden="true"></div>
+        <div class="modal-container">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h3>Test Model Performance</h3>
-                    <button class="modal-close" id="closeTestModal">×</button>
+                    <h3 id="addProviderTitle">
+                        <i class="fas fa-plus-circle"></i>
+                        Add New LLM Provider
+                    </h3>
+                    <button id="closeModalBtn" class="modal-close" aria-label="Close modal">
+                        <i class="fas fa-times"></i>
+                    </button>
                 </div>
-                <div class="modal-body">
-                    <div class="test-input">
-                        <label for="testPrompt">Test Prompt:</label>
-                        <textarea id="testPrompt" class="form-control" rows="3" placeholder="Enter a test prompt to evaluate the model...">What is artificial intelligence and how does it work?</textarea>
+
+                <form id="addProviderForm" class="modal-body" novalidate>
+                    <!-- Provider Type Selection -->
+                    <div class="form-section">
+                        <h4>
+                            <i class="fas fa-server"></i>
+                            Provider Type
+                        </h4>
+                        <div class="provider-type-grid">
+                            <label class="provider-type-card" for="ollama-type">
+                                <input type="radio" id="ollama-type" name="providerType" value="ollama" required>
+                                <div class="type-card-content">
+                                    <div class="type-icon">🦙</div>
+                                    <h5>Ollama</h5>
+                                    <p>Local LLM server</p>
+                                    <div class="type-badge">Free</div>
+                                </div>
+                            </label>
+                            
+                            <label class="provider-type-card" for="openai-type">
+                                <input type="radio" id="openai-type" name="providerType" value="openai">
+                                <div class="type-card-content">
+                                    <div class="type-icon">🤖</div>
+                                    <h5>OpenAI</h5>
+                                    <p>GPT models via API</p>
+                                    <div class="type-badge">Paid</div>
+                                </div>
+                            </label>
+                            
+                            <label class="provider-type-card" for="anthropic-type">
+                                <input type="radio" id="anthropic-type" name="providerType" value="anthropic">
+                                <div class="type-card-content">
+                                    <div class="type-icon">🧠</div>
+                                    <h5>Anthropic</h5>
+                                    <p>Claude models</p>
+                                    <div class="type-badge">Paid</div>
+                                </div>
+                            </label>
+                            
+                            <label class="provider-type-card" for="gemini-type">
+                                <input type="radio" id="gemini-type" name="providerType" value="gemini">
+                                <div class="type-card-content">
+                                    <div class="type-icon">✨</div>
+                                    <h5>Gemini</h5>
+                                    <p>Google's AI models</p>
+                                    <div class="type-badge">Free/Paid</div>
+                                </div>
+                            </label>
+                            
+                            <label class="provider-type-card" for="huggingface-type">
+                                <input type="radio" id="huggingface-type" name="providerType" value="huggingface">
+                                <div class="type-card-content">
+                                    <div class="type-icon">🤗</div>
+                                    <h5>HuggingFace</h5>
+                                    <p>Open source models</p>
+                                    <div class="type-badge">Free/Paid</div>
+                                </div>
+                            </label>
+                            
+                            <label class="provider-type-card" for="custom-type">
+                                <input type="radio" id="custom-type" name="providerType" value="custom">
+                                <div class="type-card-content">
+                                    <div class="type-icon">🔧</div>
+                                    <h5>Custom</h5>
+                                    <p>Custom API endpoint</p>
+                                    <div class="type-badge">Variable</div>
+                                </div>
+                            </label>
+                        </div>
                     </div>
-                    <div class="test-results" id="testResults" style="display: none;">
-                        <h4>Test Results</h4>
-                        <div class="test-response" id="testResponse"></div>
-                        <div class="test-metrics" id="testMetrics"></div>
+
+                    <!-- Provider Configuration -->
+                    <div class="form-section">
+                        <h4>
+                            <i class="fas fa-cog"></i>
+                            Configuration
+                        </h4>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="providerName" class="form-label">
+                                    <i class="fas fa-tag"></i>
+                                    Display Name *
+                                </label>
+                                <input type="text" id="providerName" name="providerName" class="form-control" 
+                                       placeholder="e.g., My OpenAI Account" required
+                                       aria-describedby="providerNameHelp">
+                                <small id="providerNameHelp" class="form-help">
+                                    Choose a memorable name for this provider
+                                </small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="providerDescription" class="form-label">
+                                    <i class="fas fa-align-left"></i>
+                                    Description
+                                </label>
+                                <input type="text" id="providerDescription" name="providerDescription" class="form-control" 
+                                       placeholder="Optional description">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="apiKey" class="form-label">
+                                <i class="fas fa-key"></i>
+                                API Key
+                            </label>
+                            <div class="input-group">
+                                <input type="password" id="apiKey" name="apiKey" class="form-control" 
+                                       placeholder="Enter your API key" autocomplete="new-password">
+                                <button type="button" class="input-group-btn password-toggle" data-target="apiKey">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-help">
+                                <i class="fas fa-shield-alt"></i>
+                                Your API key is stored securely and never shared
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="baseUrl" class="form-label">
+                                <i class="fas fa-link"></i>
+                                Base URL
+                            </label>
+                            <input type="url" id="baseUrl" name="baseUrl" class="form-control" 
+                                   placeholder="https://api.example.com/v1">
+                            <small class="form-help">
+                                Custom endpoint URL (will use default if empty)
+                            </small>
+                        </div>
+
+                        <!-- Advanced Options -->
+                        <div class="form-group">
+                            <button type="button" class="advanced-toggle" id="advancedToggle">
+                                <i class="fas fa-chevron-right"></i>
+                                Advanced Options
+                            </button>
+                            
+                            <div class="advanced-options hidden" id="advancedOptions">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="organizationId" class="form-label">
+                                            <i class="fas fa-building"></i>
+                                            Organization ID
+                                        </label>
+                                        <input type="text" id="organizationId" name="organizationId" class="form-control" 
+                                               placeholder="org-xxxxxxxxxx">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="maxRetries" class="form-label">
+                                            <i class="fas fa-redo"></i>
+                                            Max Retries
+                                        </label>
+                                        <input type="number" id="maxRetries" name="maxRetries" class="form-control" 
+                                               value="3" min="0" max="10">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="requestTimeout" class="form-label">
+                                            <i class="fas fa-clock"></i>
+                                            Timeout (seconds)
+                                        </label>
+                                        <input type="number" id="requestTimeout" name="requestTimeout" class="form-control" 
+                                               value="60" min="10" max="300">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="rateLimitRpm" class="form-label">
+                                            <i class="fas fa-tachometer-alt"></i>
+                                            Rate Limit (RPM)
+                                        </label>
+                                        <input type="number" id="rateLimitRpm" name="rateLimitRpm" class="form-control" 
+                                               placeholder="e.g., 3000">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Connection Test -->
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="testConnection" name="testConnection" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">
+                                        <i class="fas fa-plug"></i>
+                                        Test connection before saving
+                                    </span>
+                                </label>
+                                <small class="form-help">
+                                    Recommended to verify the provider is working correctly
+                                </small>
+                            </div>
+                        </div>
                     </div>
-                </div>
+                </form>
+
                 <div class="modal-footer">
-                    <button class="btn btn-outline" id="closeTestBtn">Close</button>
-                    <button class="btn btn-primary" id="runTestBtn">Run Test</button>
+                    <div class="modal-footer-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>All settings can be modified later</span>
+                    </div>
+                    <div class="modal-footer-actions">
+                        <button type="button" id="cancelBtn" class="btn btn-outline">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                        <button type="submit" form="addProviderForm" id="saveProviderBtn" class="btn btn-primary">
+                            <span class="btn-loading hidden">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </span>
+                            <i class="fas fa-save"></i>
+                            Add Provider
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Pull Model Modal -->
+    <div id="pullModelModal" class="modal hidden" role="dialog" aria-labelledby="pullModelTitle" aria-modal="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="pullModelTitle">
+                        <i class="fas fa-download"></i>
+                        Pull New Model
+                    </h3>
+                    <button class="modal-close" onclick="llmManager.closePullModelModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="modelNameInput" class="form-label">
+                            <i class="fas fa-brain"></i>
+                            Model Name
+                        </label>
+                        <input type="text" id="modelNameInput" class="form-control" 
+                               placeholder="e.g., llama3.2:7b, codellama:13b">
+                        <div class="form-help">
+                            <i class="fas fa-lightbulb"></i>
+                            Popular models: llama3.2:1b, llama3.2:3b, llama3.2:7b, codellama:7b
+                        </div>
+                    </div>
+                    
+                    <div class="pull-progress hidden" id="pullProgress">
+                        <div class="progress-header">
+                            <span>Downloading model...</span>
+                            <span id="pullProgressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="pullProgressBar"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span id="pullProgressStatus">Initializing...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="llmManager.closePullModelModal()">
+                        Cancel
+                    </button>
+                    <button type="button" id="pullModelConfirmBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i>
+                        Pull Model
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden" role="dialog" aria-labelledby="confirmTitle" aria-modal="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="confirmTitle">Confirm Action</h3>
+                    <button class="modal-close" onclick="llmManager.closeConfirmModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="confirm-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <p id="confirmMessage">Are you sure you want to proceed?</p>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" id="confirmCancelBtn" class="btn btn-outline">
+                        Cancel
+                    </button>
+                    <button type="button" id="confirmActionBtn" class="btn btn-danger">
+                        Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Panel -->
+    <div id="helpPanel" class="help-panel hidden">
+        <div class="help-header">
+            <h3>
+                <i class="fas fa-question-circle"></i>
+                Help & Documentation
+            </h3>
+            <button id="closeHelpBtn" class="help-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="help-content">
+            <div class="help-section">
+                <h4>Getting Started</h4>
+                <ul>
+                    <li>Add your first provider using the "Add Provider" button</li>
+                    <li>Configure your API keys securely</li>
+                    <li>Test the connection to ensure everything works</li>
+                    <li>Select a default model for knowledge graph generation</li>
+                </ul>
+            </div>
+            
+            <div class="help-section">
+                <h4>Supported Providers</h4>
+                <ul>
+                    <li><strong>Ollama:</strong> Local LLM server (free, privacy-focused)</li>
+                    <li><strong>OpenAI:</strong> GPT models via API (paid, high quality)</li>
+                    <li><strong>Anthropic:</strong> Claude models (paid, safety-focused)</li>
+                    <li><strong>Google Gemini:</strong> Multimodal AI (free tier available)</li>
+                    <li><strong>HuggingFace:</strong> Open source models (free/paid)</li>
+                </ul>
+            </div>
+            
+            <div class="help-section">
+                <h4>Troubleshooting</h4>
+                <ul>
+                    <li>Check if your API key is valid and has sufficient credits</li>
+                    <li>Verify the base URL is correct for custom endpoints</li>
+                    <li>Ensure Ollama is running for local providers</li>
+                    <li>Check network connectivity for remote providers</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Scripts -->
     <script src="/static/llm-providers.js"></script>
+    
+    <!-- Analytics (Optional) -->
+    <script>
+        // Basic analytics for usage tracking
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'page_view', {
+                page_title: 'LLM Providers',
+                page_location: window.location.href
+            });
+        }
+    </script>
+    <script src="/static/shared-theme.js"></script>
 </body>
 </html>

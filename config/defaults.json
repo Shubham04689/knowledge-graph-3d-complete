@@ -1,0 +1,26 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5-coder:3b",
+  "settings": {
+    "default_temperature": 0.7,
+    "default_max_tokens": null,
+    "default_stream": false,
+    "auto_retry": true,
+    "retry_attempts": 3,
+    "request_timeout": 120,
+    "require_explicit_selection": true
+  },
+  "ui_preferences": {
+    "theme": "light",
+    "show_provider_icons": true,
+    "show_model_descriptions": true,
+    "show_context_length": true,
+    "show_model_size": true,
+    "auto_switch_on_failure": false,
+    "show_cost_estimates": false,
+    "show_selection_warning": true
+  },
+  "fallback_providers": [],
+  "last_updated": "2025-08-21T23:50:00.000Z",
+  "version": "1.0.0"
+}

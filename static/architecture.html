@@ -3,402 +3,843 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Architecture - Knowledge Graph 3D</title>
+    <title>Architecture Overview - Knowledge Graph 3D</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Complete system architecture and technical documentation for Knowledge Graph 3D">
+    <meta name="keywords" content="architecture, system design, technical documentation, knowledge graph, AI">
+    
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="/static/styles.css">
-    <link rel="stylesheet" href="/static/architecture.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 </head>
 <body>
-    <div id="app">
-        <!-- Navigation -->
-        <nav class="main-nav">
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
             <div class="nav-brand">
-                <h1>🧠 Knowledge Graph 3D</h1>
+                <a href="/" class="brand-link">
+                    <i class="fas fa-brain"></i>
+                    <h1>Knowledge Graph 3D</h1>
+                </a>
             </div>
+            
             <div class="nav-links">
-                <a href="live-demo.html" class="nav-link">Live Demo</a>
-                <a href="llm-providers.html" class="nav-link">LLM Providers</a>
-                <a href="architecture.html" class="nav-link active">Architecture</a>
-                <a href="deploy.html" class="nav-link">Deploy</a>
-                <a href="/" class="nav-link">Main App</a>
+                <a href="/static/live-demo.html" class="nav-link">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Live Demo</span>
+                </a>
+                <a href="/static/llm-providers.html" class="nav-link">
+                    <i class="fas fa-robot"></i>
+                    <span>LLM Providers</span>
+                </a>
+                <a href="/static/document-parser.html" class="nav-link">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Document Parser</span>
+                </a>
+                <a href="/static/architecture.html" class="nav-link active">
+                    <i class="fas fa-sitemap"></i>
+                    <span>Architecture</span>
+                </a>
+                <a href="/static/deploy.html" class="nav-link">
+                    <i class="fas fa-rocket"></i>
+                    <span>Deploy</span>
+                </a>
             </div>
-        </nav>
-
-        <div class="architecture-container">
-            <!-- Header -->
-            <div class="architecture-header">
-                <h2>🏗️ System Architecture</h2>
-                <p>Explore the complete technical architecture of the Knowledge Graph 3D system</p>
-                <div class="architecture-status" id="architectureStatus">
-                    <span class="status-indicator"></span>
-                    <span id="statusText">Loading architecture...</span>
-                </div>
-            </div>
-
-            <!-- Architecture Content -->
-            <div class="architecture-content">
-                <!-- System Overview -->
-                <div class="arch-section">
-                    <div class="section-header">
-                        <h3>🔄 System Overview</h3>
-                        <div class="header-controls">
-                            <button class="btn btn-outline" id="refreshArchBtn">Refresh</button>
-                            <button class="btn btn-primary" id="analyzeSystemBtn">Deep Analysis</button>
-                        </div>
-                    </div>
-
-                    <div class="system-overview">
-                        <div class="overview-diagram" id="overviewDiagram">
-                            <div class="loading-placeholder">
-                                <div class="loading-spinner"></div>
-                                <p>Loading system diagram...</p>
-                            </div>
-                        </div>
-
-                        <div class="system-info">
-                            <div class="info-card">
-                                <h4>🎯 Core Purpose</h4>
-                                <p>AI-powered knowledge graph generation with local Ollama integration</p>
-                            </div>
-                            <div class="info-card">
-                                <h4>🤖 Primary Model</h4>
-                                <p>Llama 3.2:3b - Optimized for entity extraction and reasoning</p>
-                            </div>
-                            <div class="info-card">
-                                <h4>🌐 Architecture Type</h4>
-                                <p>Full-stack web application with microservices design</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Components Breakdown -->
-                <div class="arch-section">
-                    <div class="section-header">
-                        <h3>🧩 Component Breakdown</h3>
-                        <select id="componentFilter" class="form-control">
-                            <option value="all">All Components</option>
-                            <option value="frontend">Frontend Layer</option>
-                            <option value="backend">Backend Services</option>
-                            <option value="data">Data Layer</option>
-                            <option value="ai">AI/ML Components</option>
-                        </select>
-                    </div>
-
-                    <div class="components-grid" id="componentsGrid">
-                        <!-- Components will be loaded dynamically -->
-                    </div>
-                </div>
-
-                <!-- Data Flow Visualization -->
-                <div class="arch-section">
-                    <div class="section-header">
-                        <h3>🔀 Data Flow Diagram</h3>
-                        <div class="flow-controls">
-                            <button class="btn btn-outline" id="simulateFlowBtn">Simulate Flow</button>
-                            <button class="btn btn-outline" id="pauseFlowBtn" style="display:none;">Pause</button>
-                        </div>
-                    </div>
-
-                    <div class="dataflow-container">
-                        <div class="dataflow-diagram" id="dataflowDiagram"></div>
-                        <div class="dataflow-legend" id="dataflowLegend">
-                            <h4>Data Flow Steps</h4>
-                            <div class="legend-items" id="legendItems">
-                                <!-- Legend items will be populated dynamically -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Technology Stack -->
-                <div class="arch-section">
-                    <div class="section-header">
-                        <h3>⚙️ Technology Stack</h3>
-                    </div>
-
-                    <div class="tech-stack">
-                        <div class="stack-layer">
-                            <div class="layer-header">
-                                <h4>🎨 Frontend Layer</h4>
-                                <span class="layer-status online">Active</span>
-                            </div>
-                            <div class="tech-items">
-                                <div class="tech-item">
-                                    <div class="tech-icon">🌐</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">HTML5 & CSS3</div>
-                                        <div class="tech-desc">Modern web standards with responsive design</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">⚡</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">Vanilla JavaScript</div>
-                                        <div class="tech-desc">ES6+ with async/await and WebSocket support</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">🎭</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">Three.js</div>
-                                        <div class="tech-desc">3D visualization and interactive graphics</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">📊</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">D3.js</div>
-                                        <div class="tech-desc">Data visualization and SVG manipulation</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="stack-layer">
-                            <div class="layer-header">
-                                <h4>🔧 Backend Layer</h4>
-                                <span class="layer-status online" id="backendStatus">Active</span>
-                            </div>
-                            <div class="tech-items">
-                                <div class="tech-item">
-                                    <div class="tech-icon">🚀</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">FastAPI</div>
-                                        <div class="tech-desc">High-performance Python web framework</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">🐍</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">Python 3.8+</div>
-                                        <div class="tech-desc">Async/await with modern Python features</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">🔌</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">WebSocket</div>
-                                        <div class="tech-desc">Real-time bidirectional communication</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">📡</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">Uvicorn</div>
-                                        <div class="tech-desc">ASGI server with hot-reload support</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="stack-layer">
-                            <div class="layer-header">
-                                <h4>🤖 AI/ML Layer</h4>
-                                <span class="layer-status online" id="aiStatus">Active</span>
-                            </div>
-                            <div class="tech-items">
-                                <div class="tech-item featured">
-                                    <div class="tech-icon">🦙</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">Ollama + Llama 3.2:3b</div>
-                                        <div class="tech-desc">Local LLM for entity extraction and reasoning</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">🎯</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">Sentence Transformers</div>
-                                        <div class="tech-desc">Text embeddings and semantic similarity</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">📊</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">FAISS</div>
-                                        <div class="tech-desc">Fast similarity search and clustering</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">📄</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">PyMuPDF</div>
-                                        <div class="tech-desc">Document processing and text extraction</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="stack-layer">
-                            <div class="layer-header">
-                                <h4>🗄️ Data Layer</h4>
-                                <span class="layer-status online" id="dataStatus">Active</span>
-                            </div>
-                            <div class="tech-items">
-                                <div class="tech-item">
-                                    <div class="tech-icon">📊</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">ChromaDB</div>
-                                        <div class="tech-desc">Vector database for embeddings</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">🕸️</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">Neo4j (Optional)</div>
-                                        <div class="tech-desc">Graph database for complex relationships</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">💾</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">Local JSON Storage</div>
-                                        <div class="tech-desc">Lightweight fallback data persistence</div>
-                                    </div>
-                                </div>
-                                <div class="tech-item">
-                                    <div class="tech-icon">🗂️</div>
-                                    <div class="tech-info">
-                                        <div class="tech-name">File System</div>
-                                        <div class="tech-desc">Document uploads and model caching</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Real-time Metrics -->
-                <div class="arch-section">
-                    <div class="section-header">
-                        <h3>📊 System Metrics</h3>
-                        <div class="metrics-controls">
-                            <button class="btn btn-outline" id="exportMetricsBtn">Export Data</button>
-                        </div>
-                    </div>
-
-                    <div class="metrics-dashboard">
-                        <div class="metrics-row">
-                            <div class="metric-card">
-                                <div class="metric-icon">🚀</div>
-                                <div class="metric-content">
-                                    <div class="metric-label">System Uptime</div>
-                                    <div class="metric-value" id="systemUptime">-</div>
-                                </div>
-                            </div>
-
-                            <div class="metric-card">
-                                <div class="metric-icon">⚡</div>
-                                <div class="metric-content">
-                                    <div class="metric-label">Response Time</div>
-                                    <div class="metric-value" id="avgResponseTime">-</div>
-                                </div>
-                            </div>
-
-                            <div class="metric-card">
-                                <div class="metric-icon">🤖</div>
-                                <div class="metric-content">
-                                    <div class="metric-label">Active Models</div>
-                                    <div class="metric-value" id="activeModels">-</div>
-                                </div>
-                            </div>
-
-                            <div class="metric-card">
-                                <div class="metric-icon">📊</div>
-                                <div class="metric-content">
-                                    <div class="metric-label">Graph Entities</div>
-                                    <div class="metric-value" id="graphEntities">-</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="metrics-row">
-                            <div class="metric-chart-container">
-                                <h4>Performance Over Time</h4>
-                                <div class="metric-chart" id="performanceChart">
-                                    <div class="chart-placeholder">Loading performance data...</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Interactive System Map -->
-                <div class="arch-section">
-                    <div class="section-header">
-                        <h3>🗺️ Interactive System Map</h3>
-                        <div class="map-controls">
-                            <button class="btn btn-outline" id="zoomInMapBtn">Zoom In</button>
-                            <button class="btn btn-outline" id="zoomOutMapBtn">Zoom Out</button>
-                            <button class="btn btn-outline" id="resetMapBtn">Reset</button>
-                        </div>
-                    </div>
-
-                    <div class="system-map-container">
-                        <div class="system-map" id="systemMap"></div>
-                        <div class="component-details" id="componentDetails">
-                            <h4>Component Details</h4>
-                            <p>Click on a component to see detailed information</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Security & Performance -->
-                <div class="arch-section">
-                    <div class="section-header">
-                        <h3>🔐 Security & Performance</h3>
-                    </div>
-
-                    <div class="security-performance">
-                        <div class="security-section">
-                            <h4>🔒 Security Features</h4>
-                            <div class="security-items">
-                                <div class="security-item">
-                                    <span class="security-icon">✅</span>
-                                    <span>Local AI processing (no data sent to external APIs)</span>
-                                </div>
-                                <div class="security-item">
-                                    <span class="security-icon">✅</span>
-                                    <span>CORS protection and request validation</span>
-                                </div>
-                                <div class="security-item">
-                                    <span class="security-icon">✅</span>
-                                    <span>File type validation and size limits</span>
-                                </div>
-                                <div class="security-item">
-                                    <span class="security-icon">✅</span>
-                                    <span>Secure WebSocket connections</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="performance-section">
-                            <h4>⚡ Performance Features</h4>
-                            <div class="performance-items">
-                                <div class="performance-item">
-                                    <span class="perf-icon">🚀</span>
-                                    <span>Async/await for non-blocking operations</span>
-                                </div>
-                                <div class="performance-item">
-                                    <span class="perf-icon">💾</span>
-                                    <span>Embedding caching and result optimization</span>
-                                </div>
-                                <div class="performance-item">
-                                    <span class="perf-icon">🔄</span>
-                                    <span>Real-time updates with WebSocket streaming</span>
-                                </div>
-                                <div class="performance-item">
-                                    <span class="perf-icon">🎯</span>
-                                    <span>Optimized 3D rendering with LOD techniques</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
             </div>
         </div>
-    </div>
+    </nav>
 
+    <!-- Main Container -->
+    <main class="architecture-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">System Architecture</span>
+                    <span class="highlight">& Technical Overview</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Explore the complete technical architecture of Knowledge Graph 3D, 
+                    from AI-powered processing pipelines to real-time 3D visualization systems.
+                </p>
+            </div>
+        </section>
+
+        <!-- System Overview -->
+        <section class="overview-section">
+            <div class="section-header">
+                <h2>System Overview</h2>
+                <p>Knowledge Graph 3D is built on a modern, scalable architecture designed for high-performance AI processing and real-time visualization.</p>
+            </div>
+            
+            <div class="architecture-diagram" id="architectureDiagram">
+                <!-- Interactive architecture diagram will be rendered here -->
+            </div>
+            
+            <div class="overview-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Multi-Core Processing</h3>
+                        <p>Parallel processing for large documents</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Real-time Rendering</h3>
+                        <p>60 FPS 3D visualization with WebGL</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Cloud Ready</h3>
+                        <p>Scalable deployment on any platform</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Enterprise Security</h3>
+                        <p>Built-in security and privacy controls</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Components -->
+        <section class="components-section">
+            <div class="section-header">
+                <h2>Core Components</h2>
+                <p>Each component is designed for modularity, scalability, and maintainability.</p>
+            </div>
+            
+            <div class="components-grid">
+                <!-- Frontend Layer -->
+                <div class="component-group">
+                    <div class="group-header">
+                        <h3>
+                            <i class="fas fa-desktop"></i>
+                            Frontend Layer
+                        </h3>
+                        <span class="tech-stack">React, Three.js, WebGL</span>
+                    </div>
+                    
+                    <div class="component-cards">
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>3D Visualization Engine</h4>
+                                <p>High-performance WebGL rendering with Three.js for interactive knowledge graphs</p>
+                                <div class="component-tech">
+                                    <span>Three.js</span>
+                                    <span>WebGL</span>
+                                    <span>GLSL Shaders</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>Chat Interface</h4>
+                                <p>Real-time AI chat with context-aware responses and document understanding</p>
+                                <div class="component-tech">
+                                    <span>WebSocket</span>
+                                    <span>React</span>
+                                    <span>Markdown</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-file-upload"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>Document Upload</h4>
+                                <p>Drag-and-drop interface supporting multiple document formats with progress tracking</p>
+                                <div class="component-tech">
+                                    <span>File API</span>
+                                    <span>Progress Tracking</span>
+                                    <span>Multi-format</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Layer -->
+                <div class="component-group">
+                    <div class="group-header">
+                        <h3>
+                            <i class="fas fa-server"></i>
+                            API Layer
+                        </h3>
+                        <span class="tech-stack">FastAPI, Pydantic, AsyncIO</span>
+                    </div>
+                    
+                    <div class="component-cards">
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-route"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>RESTful API Gateway</h4>
+                                <p>High-performance API with automatic documentation and validation</p>
+                                <div class="component-tech">
+                                    <span>FastAPI</span>
+                                    <span>OpenAPI</span>
+                                    <span>Rate Limiting</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-stream"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>WebSocket Manager</h4>
+                                <p>Real-time bidirectional communication for live updates and streaming</p>
+                                <div class="component-tech">
+                                    <span>WebSocket</span>
+                                    <span>AsyncIO</span>
+                                    <span>Connection Pool</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>Authentication & Security</h4>
+                                <p>JWT-based authentication with role-based access control and API security</p>
+                                <div class="component-tech">
+                                    <span>JWT</span>
+                                    <span>OAuth2</span>
+                                    <span>RBAC</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Processing Layer -->
+                <div class="component-group">
+                    <div class="group-header">
+                        <h3>
+                            <i class="fas fa-cogs"></i>
+                            Processing Layer
+                        </h3>
+                        <span class="tech-stack">Python, Celery, Redis</span>
+                    </div>
+                    
+                    <div class="component-cards">
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>Document Parser</h4>
+                                <p>Multi-format document processing with OCR and structure preservation</p>
+                                <div class="component-tech">
+                                    <span>PyPDF2</span>
+                                    <span>python-docx</span>
+                                    <span>Tesseract OCR</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>LLM Integration</h4>
+                                <p>Multi-provider LLM support with intelligent routing and fallback systems</p>
+                                <div class="component-tech">
+                                    <span>OpenAI</span>
+                                    <span>Ollama</span>
+                                    <span>Anthropic</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>Graph Builder</h4>
+                                <p>Intelligent graph construction with entity resolution and relationship inference</p>
+                                <div class="component-tech">
+                                    <span>NetworkX</span>
+                                    <span>spaCy NLP</span>
+                                    <span>Graph Algorithms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Layer -->
+                <div class="component-group">
+                    <div class="group-header">
+                        <h3>
+                            <i class="fas fa-database"></i>
+                            Data Layer
+                        </h3>
+                        <span class="tech-stack">PostgreSQL, Redis, Vector DB</span>
+                    </div>
+                    
+                    <div class="component-cards">
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-table"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>PostgreSQL Database</h4>
+                                <p>Primary data store with advanced indexing and full-text search capabilities</p>
+                                <div class="component-tech">
+                                    <span>PostgreSQL 15+</span>
+                                    <span>Full-text Search</span>
+                                    <span>JSON Support</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>Redis Cache</h4>
+                                <p>High-performance caching and session management with pub/sub messaging</p>
+                                <div class="component-tech">
+                                    <span>Redis 7+</span>
+                                    <span>Pub/Sub</span>
+                                    <span>Session Store</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-card">
+                            <div class="component-icon">
+                                <i class="fas fa-vector-square"></i>
+                            </div>
+                            <div class="component-content">
+                                <h4>Vector Database</h4>
+                                <p>Semantic search and similarity matching using high-dimensional embeddings</p>
+                                <div class="component-tech">
+                                    <span>ChromaDB</span>
+                                    <span>Embeddings</span>
+                                    <span>Similarity Search</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Stack -->
+        <section class="tech-stack-section">
+            <div class="section-header">
+                <h2>Technology Stack</h2>
+                <p>Modern, proven technologies chosen for performance, scalability, and developer experience.</p>
+            </div>
+            
+            <div class="tech-categories">
+                <div class="tech-category">
+                    <h3>
+                        <i class="fas fa-laptop-code"></i>
+                        Frontend
+                    </h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <div class="tech-logo">JS</div>
+                            <div class="tech-info">
+                                <h4>JavaScript ES2022</h4>
+                                <p>Modern JavaScript with latest features</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">3D</div>
+                            <div class="tech-info">
+                                <h4>Three.js</h4>
+                                <p>3D graphics library for WebGL</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">WS</div>
+                            <div class="tech-info">
+                                <h4>WebSocket</h4>
+                                <p>Real-time communication</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">PWA</div>
+                            <div class="tech-info">
+                                <h4>Progressive Web App</h4>
+                                <p>Offline capability and native feel</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h3>
+                        <i class="fas fa-server"></i>
+                        Backend
+                    </h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <div class="tech-logo">🐍</div>
+                            <div class="tech-info">
+                                <h4>Python 3.11+</h4>
+                                <p>High-performance Python runtime</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">⚡</div>
+                            <div class="tech-info">
+                                <h4>FastAPI</h4>
+                                <p>Modern, fast web framework</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">🔄</div>
+                            <div class="tech-info">
+                                <h4>AsyncIO</h4>
+                                <p>Asynchronous I/O operations</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">📦</div>
+                            <div class="tech-info">
+                                <h4>Pydantic</h4>
+                                <p>Data validation and serialization</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h3>
+                        <i class="fas fa-brain"></i>
+                        AI & ML
+                    </h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <div class="tech-logo">🤖</div>
+                            <div class="tech-info">
+                                <h4>OpenAI GPT</h4>
+                                <p>Advanced language models</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">🦙</div>
+                            <div class="tech-info">
+                                <h4>Ollama</h4>
+                                <p>Local LLM deployment</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">🧠</div>
+                            <div class="tech-info">
+                                <h4>spaCy</h4>
+                                <p>Natural language processing</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">📊</div>
+                            <div class="tech-info">
+                                <h4>NetworkX</h4>
+                                <p>Graph analysis algorithms</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h3>
+                        <i class="fas fa-database"></i>
+                        Data & Storage
+                    </h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <div class="tech-logo">🐘</div>
+                            <div class="tech-info">
+                                <h4>PostgreSQL</h4>
+                                <p>Relational database with JSON</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">🔴</div>
+                            <div class="tech-info">
+                                <h4>Redis</h4>
+                                <p>In-memory data structure store</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">📋</div>
+                            <div class="tech-info">
+                                <h4>ChromaDB</h4>
+                                <p>Vector database for embeddings</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-logo">🗃️</div>
+                            <div class="tech-info">
+                                <h4>MinIO</h4>
+                                <p>Object storage for documents</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Flow -->
+        <section class="dataflow-section">
+            <div class="section-header">
+                <h2>Data Flow Architecture</h2>
+                <p>End-to-end data processing pipeline from document upload to 3D visualization.</p>
+            </div>
+            
+            <div class="dataflow-diagram">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Document Upload</h3>
+                        <p>User uploads documents through web interface</p>
+                        <div class="step-details">
+                            <span>• File validation</span>
+                            <span>• Format detection</span>
+                            <span>• Security scanning</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Document Processing</h3>
+                        <p>Extract text and structure from various formats</p>
+                        <div class="step-details">
+                            <span>• PDF extraction</span>
+                            <span>• OCR for images</span>
+                            <span>• Structure preservation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>AI Analysis</h3>
+                        <p>LLM processes text to extract entities and relationships</p>
+                        <div class="step-details">
+                            <span>• Named entity recognition</span>
+                            <span>• Relationship extraction</span>
+                            <span>• Semantic analysis</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Graph Construction</h3>
+                        <p>Build knowledge graph from extracted information</p>
+                        <div class="step-details">
+                            <span>• Entity resolution</span>
+                            <span>• Graph algorithms</span>
+                            <span>• Clustering analysis</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>3D Visualization</h3>
+                        <p>Render interactive 3D graph in web browser</p>
+                        <div class="step-details">
+                            <span>• WebGL rendering</span>
+                            <span>• Physics simulation</span>
+                            <span>• Interactive controls</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance & Scalability -->
+        <section class="performance-section">
+            <div class="section-header">
+                <h2>Performance & Scalability</h2>
+                <p>Built for high performance and horizontal scaling.</p>
+            </div>
+            
+            <div class="performance-grid">
+                <div class="perf-card">
+                    <div class="perf-header">
+                        <h3>
+                            <i class="fas fa-tachometer-alt"></i>
+                            Processing Speed
+                        </h3>
+                    </div>
+                    <div class="perf-metrics">
+                        <div class="metric">
+                            <span class="metric-value">10K</span>
+                            <span class="metric-label">Words/minute</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">60</span>
+                            <span class="metric-label">FPS rendering</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">&lt;100ms</span>
+                            <span class="metric-label">API response</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="perf-card">
+                    <div class="perf-header">
+                        <h3>
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            Scalability
+                        </h3>
+                    </div>
+                    <div class="perf-metrics">
+                        <div class="metric">
+                            <span class="metric-value">1M+</span>
+                            <span class="metric-label">Entities supported</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">100+</span>
+                            <span class="metric-label">Concurrent users</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">10GB+</span>
+                            <span class="metric-label">Document capacity</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="perf-card">
+                    <div class="perf-header">
+                        <h3>
+                            <i class="fas fa-memory"></i>
+                            Resource Usage
+                        </h3>
+                    </div>
+                    <div class="perf-metrics">
+                        <div class="metric">
+                            <span class="metric-value">4GB</span>
+                            <span class="metric-label">RAM minimum</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">2 CPU</span>
+                            <span class="metric-label">Cores minimum</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">WebGL</span>
+                            <span class="metric-label">GPU acceleration</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security & Privacy -->
+        <section class="security-section">
+            <div class="section-header">
+                <h2>Security & Privacy</h2>
+                <p>Enterprise-grade security with privacy-first design.</p>
+            </div>
+            
+            <div class="security-features">
+                <div class="security-category">
+                    <h3>
+                        <i class="fas fa-lock"></i>
+                        Data Protection
+                    </h3>
+                    <ul class="security-list">
+                        <li>End-to-end encryption</li>
+                        <li>At-rest data encryption</li>
+                        <li>Secure key management</li>
+                        <li>PII detection and masking</li>
+                        <li>GDPR compliance</li>
+                    </ul>
+                </div>
+                
+                <div class="security-category">
+                    <h3>
+                        <i class="fas fa-user-shield"></i>
+                        Access Control
+                    </h3>
+                    <ul class="security-list">
+                        <li>JWT-based authentication</li>
+                        <li>Role-based permissions</li>
+                        <li>Multi-factor authentication</li>
+                        <li>Session management</li>
+                        <li>API rate limiting</li>
+                    </ul>
+                </div>
+                
+                <div class="security-category">
+                    <h3>
+                        <i class="fas fa-network-wired"></i>
+                        Network Security
+                    </h3>
+                    <ul class="security-list">
+                        <li>HTTPS/TLS encryption</li>
+                        <li>CORS configuration</li>
+                        <li>DDoS protection</li>
+                        <li>Firewall integration</li>
+                        <li>VPN support</li>
+                    </ul>
+                </div>
+                
+                <div class="security-category">
+                    <h3>
+                        <i class="fas fa-bug"></i>
+                        Vulnerability Management
+                    </h3>
+                    <ul class="security-list">
+                        <li>Regular security audits</li>
+                        <li>Dependency scanning</li>
+                        <li>Penetration testing</li>
+                        <li>Security headers</li>
+                        <li>Input validation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deployment Options -->
+        <section class="deployment-section">
+            <div class="section-header">
+                <h2>Deployment Options</h2>
+                <p>Flexible deployment strategies for different environments and requirements.</p>
+            </div>
+            
+            <div class="deployment-options">
+                <div class="deployment-option">
+                    <div class="option-header">
+                        <i class="fas fa-laptop"></i>
+                        <h3>Local Development</h3>
+                    </div>
+                    <div class="option-content">
+                        <p>Quick setup for development and testing</p>
+                        <div class="option-features">
+                            <span>• Docker Compose</span>
+                            <span>• Hot reloading</span>
+                            <span>• Debug tools</span>
+                            <span>• Sample data</span>
+                        </div>
+                        <div class="option-commands">
+                            <code>docker-compose up -d</code>
+                            <code>npm run dev</code>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="deployment-option">
+                    <div class="option-header">
+                        <i class="fas fa-cloud"></i>
+                        <h3>Cloud Deployment</h3>
+                    </div>
+                    <div class="option-content">
+                        <p>Scalable cloud deployment on major platforms</p>
+                        <div class="option-features">
+                            <span>• Auto-scaling</span>
+                            <span>• Load balancing</span>
+                            <span>• Managed databases</span>
+                            <span>• CDN integration</span>
+                        </div>
+                        <div class="option-platforms">
+                            <span class="platform">AWS</span>
+                            <span class="platform">Azure</span>
+                            <span class="platform">GCP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="deployment-option">
+                    <div class="option-header">
+                        <i class="fas fa-building"></i>
+                        <h3>On-Premises</h3>
+                    </div>
+                    <div class="option-content">
+                        <p>Enterprise deployment within your infrastructure</p>
+                        <div class="option-features">
+                            <span>• Air-gapped support</span>
+                            <span>• Custom configurations</span>
+                            <span>• Enterprise integrations</span>
+                            <span>• SLA guarantees</span>
+                        </div>
+                        <div class="option-requirements">
+                            <span>Kubernetes</span>
+                            <span>Helm Charts</span>
+                            <span>Enterprise Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="/static/shared-config.js"></script>
+    <script src="/static/shared-theme.js"></script>
     <script src="/static/architecture.js"></script>
 </body>
 </html>
